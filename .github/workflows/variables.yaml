@@ -2,9 +2,9 @@ name: Show workflow variables
 
 on: 
   workflow_dispatch:
-  #push:
-  #  branches:
-  #    - hw1-variables-workflow
+  push:
+    branches:
+      - hw1-variables-workflow
 
 jobs:
   show-variables:
