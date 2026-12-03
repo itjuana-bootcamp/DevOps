@@ -1,0 +1,19 @@
+name: Show workflow variables
+
+on: 
+  workflow_dispatch:
+  #push:
+  #  branches:
+  #    - hw1-variables-workflow
+
+jobs:
+  show-variables:
+    name: Show variables
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "# Workflow variables"
+          echo "Github repository: ${{ github.repository }}"
+          echo "Github actor: ${{ github.actor }}"
+          echo "Github branch: ${{ github.ref }}"
+          echo "Github event: ${{ github.event_name }}"
