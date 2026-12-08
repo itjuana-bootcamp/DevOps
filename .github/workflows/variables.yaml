@@ -19,12 +19,12 @@ jobs:
           echo "Github event: ${{ github.event_name }}"
           touch variables.txt
           if [ -f "variables.txt" ]; then
-            cat << EOF > variables.txt
-            Github repository: ${{ github.repository }}
-            Github actor: ${{ github.actor }}
-            Github branch: ${{ github.ref }}
-            Github event: ${{ github.event_name }}
-            EOF 
+            cat <<- EOF > variables.txt
+          Github repository: ${{ github.repository }}
+          Github actor: ${{ github.actor }}
+          Github branch: ${{ github.ref }}
+          Github event: ${{ github.event_name }}
+          EOF 
           else 
             echo "The variables file was not created"
           fi
