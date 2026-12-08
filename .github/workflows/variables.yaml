@@ -24,7 +24,7 @@ jobs:
           Github actor: ${{ github.actor }}
           Github branch: ${{ github.ref }}
           Github event: ${{ github.event_name }}
-          EOF 
+          EOF
           else 
             echo "The variables file was not created"
           fi
