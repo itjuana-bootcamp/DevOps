@@ -1,0 +1,34 @@
+name: Show workflow variables
+
+on: 
+  workflow_dispatch:
+  push:
+    branches:
+      - hw1-variables-workflow
+
+jobs:
+  show-variables:
+    name: Show variables
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "# Workflow variables"
+          echo "Github repository: ${{ github.repository }}"
+          echo "Github actor: ${{ github.actor }}"
+          echo "Github branch: ${{ github.ref }}"
+          echo "Github event: ${{ github.event_name }}"
+          touch variables.txt
+          if [ -f "variables.txt" ]; then
+            cat <<- EOF > variables.txt
+          Github repository: ${{ github.repository }}
+          Github actor: ${{ github.actor }}
+          Github branch: ${{ github.ref }}
+          Github event: ${{ github.event_name }}
+          EOF
+          else 
+            echo "The variables file was not created"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          path: variables.txt
+          archive: false
