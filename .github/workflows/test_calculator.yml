@@ -11,6 +11,9 @@ jobs:
     name: Unit Tests
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout DevOps repository
+        uses: actions/checkout@v6
+        
       - name: Unit Tests
         uses: ./.github/actions/composite/calculator # No estoy completamente seguro si de esta forma encuentra la action, veamos que tal...
         with:
