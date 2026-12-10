@@ -15,6 +15,6 @@ jobs:
         uses: actions/checkout@v6
 
       - name: Unit Tests
-        uses: ./.github/actions/DevOps/calculator
+        uses: ./calculator
         with:
           python_version: '3.11'
