@@ -9,6 +9,6 @@ on:
 jobs:
   run-tests:
     name: Unit Tests
-    step:
+    steps:
       - name: Unit Tests
         uses: ./.github/actions/composite/calculator # No estoy completamente seguro si de esta forma encuentra la action, veamos que tal...
