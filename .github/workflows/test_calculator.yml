@@ -1,0 +1,14 @@
+# .github/workflows/test_calculator.yml
+name: Run Calculator's Unit Tests
+
+on: 
+  push:
+    branches:
+      - hw3/calculator
+
+jobs:
+  run-tests:
+    name: Unit Tests
+    step:
+      - name: Unit Tests
+        uses: ./.github/actions/composite/calculator # No estoy completamente seguro si de esta forma encuentra la action, veamos que tal...
