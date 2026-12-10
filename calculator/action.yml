@@ -1,0 +1,26 @@
+# action.yml
+name: 'Test calculator'
+description: 'Composite action for testing the calculator unit tests'
+
+inputs: 
+  python_version:
+    required: true
+    description: Python version
+    type: string
+
+runs:
+  using: "composite"
+  steps: 
+    - name: Checkout DevOps repository
+      uses: actions/checkout@v6
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python_version }}
+      
+    - name: Run tests
+      run: |
+        python -B calculator/test_calculator.py
+      shell: bash
+        
