@@ -9,6 +9,9 @@ on:
 jobs:
   run-tests:
     name: Unit Tests
+    runs-on: small
     steps:
       - name: Unit Tests
         uses: ./.github/actions/composite/calculator # No estoy completamente seguro si de esta forma encuentra la action, veamos que tal...
+        with:
+          python_version: '3.11'
