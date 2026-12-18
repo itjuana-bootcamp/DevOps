@@ -1,0 +1,20 @@
+# .github/workflows/initial_calculator.yml
+name: Run Reusable Test Calculator
+
+on: 
+  push:
+    branches:
+      - hw3/calculator
+
+jobs:
+  call-reusable-test-calculator:
+    name: Call reusable workflow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout DevOps repository
+        uses: actions/checkout@v6
+
+      - name: Call reusable workflow
+        uses: ./.github/workflows/reusable_test_calculator
+        with:
+          python_version: '3.11'
