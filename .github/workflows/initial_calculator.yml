@@ -8,13 +8,6 @@ on:
 
 jobs:
   call-reusable-test-calculator:
-    name: Call reusable workflow
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout DevOps repository
-        uses: actions/checkout@v6
-
-      - name: Call reusable workflow
-        uses: $/.github/workflows/reusable_test_calculator.yml
-        with:
-          python_version: '3.11'
+    uses: $/.github/workflows/reusable_test_calculator.yml
+    with:
+      python_version: '3.11'
